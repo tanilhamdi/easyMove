@@ -205,6 +205,10 @@ void menu::latest() {
   }
 
   // cout << "[DEBUG] Latest: " << newest_file.filename() << "\n";
+  if (newest_file.empty()) {
+    cerr << "No file to move. \n";
+    exit(1);
+  }
 
   this->move(newest_file.filename());
 }
