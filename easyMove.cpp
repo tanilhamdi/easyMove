@@ -38,6 +38,11 @@ int main(int argc, char *argv[]) {
   std::string arg = argv[1];
   menu mainMenu("-");
 
+  if (arg == "--version" || arg == "-v") {
+    cout << "Version: 0.32" << "\n";
+    return 0;
+  }
+
   if (arg == "--help" || arg == "-h") {
     printHelp();
     return 0;
