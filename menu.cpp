@@ -157,6 +157,11 @@ void menu::fzf(string input) {
   fs::path dst = pwd / selectedFile.filename();
 
   error_code ec;
+  if (fs::absolute(selectedFile).parent_path() == pwd) {
+    cerr << "[ERROR] You are in the same directory with the file you want to "
+            "move. \n";
+    exit(1);
+  }
   if (fs::exists(dst, ec)) {
     cout << dst << " already exists. Overwrite? (y/n): ";
     string answer;
@@ -189,7 +194,8 @@ void menu::latest() {
   fs::path newest_file;
 
   for (int i = 0; i < files.size(); i++) {
-    if (fs::last_write_time(files[i]) > newest_time) {
+    if (fs::last_write_time(files[i]) > newest_time &&
+        !fs::is_directory(files[i])) {
       newest_file = files[i];
       newest_time = fs::last_write_time(files[i]);
     }
@@ -215,7 +221,11 @@ void menu::move(string targetFile) {
   }
 
   if (countTarget == 1) {
-
+    if (fs::absolute(targetFiles[0]).parent_path() == pwd) {
+      cerr << "[ERROR] You are in the same directory with the file you want to "
+              "move. \n";
+      exit(1);
+    }
     fs::path dst = pwd / targetFiles[0].filename();
     error_code ec;
     if (fs::exists(dst, ec)) {
