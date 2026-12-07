@@ -196,7 +196,9 @@ void menu::latest() {
   for (int i = 0; i < files.size(); i++) {
     string fileName = files[i].filename().string();
     if (fs::last_write_time(files[i]) > newest_time &&
-        !fs::is_directory(files[i]) && fileName[0] != '.') {
+        !fs::is_directory(files[i]) && fileName[0] != '.' &&
+        files[i].extension() != ".part" &&
+        files[i].extension() != ".crdownload") {
       newest_file = files[i];
       newest_time = fs::last_write_time(files[i]);
     }
