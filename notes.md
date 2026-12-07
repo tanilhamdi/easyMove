@@ -1,12 +1,13 @@
-Adds `--latest` and fixes a few small things.
+Fixes a bug that could delete files, and makes `--latest` skip what it promised to skip.
+
+**Fixed**
+- Moving a file that is already in the current directory no longer deletes it. Before, answering `y` to the overwrite prompt removed the file. Now easyMove stops with an error instead. This applies to every way of picking a file: by name, from the numbered menu, through fzf and with `--latest`.
+- `--latest` now really skips folders, hidden files and unfinished downloads (`.part`, `.crdownload`), as the README and `--help` describe.
+- `--latest` no longer opens fzf when there is nothing to move. It prints "No file to move." and exits.
 
 **New**
-- `easyMove --latest` (`-n`): moves the most recently modified file from your saved folders to the current directory. Folders, hidden files and unfinished downloads (`.part`, `.crdownload`) are skipped.
-
-**Changed**
-- `--add` now requires a path and shows an error if you forget it (before, it saved an empty line).
-- Updated `--help` text (documents `--latest`, fixes the `-f` typo, removes outdated notes).
-- README: new "Move the most recent file" and "Update" sections.
+- `easyMove --version` (`-v`) shows the version.
+- README: new "When the file is already in the current directory" section.
 
 **Update**
 

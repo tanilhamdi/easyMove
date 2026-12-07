@@ -12,6 +12,7 @@ You save a few folders once (Downloads, Desktop, a USB mount...). After that, `e
 - fzf fallback: if the name is not found, fzf opens with your input as the starting query
 - `--fzf` to browse everything in your saved folders interactively
 - Asks before overwriting something with the same name in the current directory
+- Stops with an error if the file is already in the current directory, so nothing gets deleted by accident
 - Manage saved folders from the command line (`--add`, `--delete`, `--list`)
 - Small C++17 program, no libraries besides the standard library
 
@@ -89,6 +90,7 @@ easyMove --fzf, -f            Pick a file from your saved folders with fzf
 easyMove --add, -a <path>     Save a folder
 easyMove --delete, -d <path>  Remove a saved folder (path exactly as shown by --list)
 easyMove --list, -l           Show all saved folders
+easyMove --version, -v        Show the version
 easyMove --help, -h           Show this help
 ```
 
@@ -116,6 +118,7 @@ easyMove -n
 Looks through your saved folders and moves the file with the newest modification time to the current directory.
 
 - Only regular files are considered: folders, hidden files (names starting with `.`) and unfinished downloads (`.part`, `.crdownload`) are skipped.
+- If nothing is left after skipping, easyMove prints "No file to move." and exits.
 - "Latest" means last **modified**, not last downloaded. Some browsers and tools keep a file's original timestamp, so a file you downloaded today can look older than it is.
 
 ### When the name exists in several folders
@@ -150,6 +153,14 @@ You can also open fzf directly, without a query, with `easyMove --fzf`.
 
 Only `y` or `Y` overwrites. Anything else cancels and leaves both files where they are.
 
+### When the file is already in the current directory
+
+If you are inside a saved folder and pick a file from that same folder (by name, from the numbered menu, through fzf or with `--latest`), easyMove does not move it and exits with an error:
+
+```
+[ERROR] You are in the same directory with the file you want to move.
+```
+
 ## How it works
 
 - Saved folders live in `~/.config/easyMove/easyMove.cfg`, one folder path per line. `--add` appends the path exactly as you typed it.
@@ -176,7 +187,6 @@ easyMove is stable for everyday use. These are the current rough edges, and they
 - Skip missing saved folders with a warning instead of stopping
 - Store absolute paths in `--add`
 - Clear error messages for move failures and missing fzf
-- `--version` flag
 - Tab autocomplete for file names (GNU readline)
 
 ## Contributing

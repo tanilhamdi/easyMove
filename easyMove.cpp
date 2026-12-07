@@ -15,6 +15,7 @@ Usage:
   easyMove --delete, -d <path>  Remove a saved folder (path exactly as shown by --list)
   easyMove --list, -l           Show all saved folders
   easyMove --help, -h           Show this help
+  easyMove --version, -v        Show current version
 
 If the same filename exists in several saved folders, you will get a numbered
 list and can pick which one to move. If the name is not found, fzf opens with
