@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
   menu mainMenu("-");
 
   if (arg == "--version" || arg == "-v") {
-    cout << "Version: 0.32" << "\n";
+    cout << "Version: 1.2" << "\n";
     return 0;
   }
 
