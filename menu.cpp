@@ -194,8 +194,9 @@ void menu::latest() {
   fs::path newest_file;
 
   for (int i = 0; i < files.size(); i++) {
+    string fileName = files[i].filename().string();
     if (fs::last_write_time(files[i]) > newest_time &&
-        !fs::is_directory(files[i])) {
+        !fs::is_directory(files[i]) && fileName[0] != '.') {
       newest_file = files[i];
       newest_time = fs::last_write_time(files[i]);
     }
@@ -269,6 +270,12 @@ void menu::move(string targetFile) {
     if (targetFiles.size() - 1 < fileNumber) {
       cerr << "Invalid Option!";
       std::exit(1);
+    }
+
+    if (fs::absolute(targetFiles[fileNumber]).parent_path() == pwd) {
+      cerr << "[ERROR] You are in the same directory with the file you want to "
+              "move. \n";
+      exit(1);
     }
 
     fs::path dst = pwd / targetFiles[fileNumber].filename();
