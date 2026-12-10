@@ -13,7 +13,7 @@ private:
 
 public:
   menu(string option);
-  void update();
+  bool update();
   vector<string> readcfg();
   void addPath(string path);
   void fzf(string input);
