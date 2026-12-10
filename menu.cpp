@@ -1,4 +1,5 @@
 #include "menu.hpp"
+#include <sys/wait.h>
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
@@ -112,6 +113,15 @@ vector<fs::path> menu::listDirectory() {
   return files;
 }
 
+static std::string shellQuote(const std::string& s) {
+    std::string out = "'";
+    for (char c : s) {
+        if (c == '\'') out += "'\\''";
+        else out += c;
+    }
+    return out + "'";
+}
+
 void menu::fzf(string input) {
   vector<fs::path> ls = listDirectory();
   fs::path cfgDir = fs::path(this->cfgPath).parent_path();
@@ -126,19 +136,30 @@ void menu::fzf(string input) {
 
   string cmd = "fzf";
   if (!input.empty()) {
-    cmd += " -q \"" + input + "\"";
+    cmd += " -q " + shellQuote(input);
   }
-
-  cmd += " < " + tempInput + " > " + tempOutput;
+  cmd += " < " + shellQuote(tempInput) + " > " + shellQuote(tempOutput);
   //  cout << "[DEBUG]" << cmd << "\n";
 
+
   int result = std::system(cmd.c_str());
-  if (result != 0) {
+  int code = WEXITSTATUS(result);
+  if (code != 0){
+
     fs::remove(tempInput);
     fs::remove(tempOutput);
-    cout << "Cancelled.\n";
+    if (code == 127) {
+
+
+      cout << "Fzf not installed.\n";
+
+    }else {
+
+      cout << "Cancelled.\n";
+    }
     return;
   }
+
 
   ifstream outFile(tempOutput);
   string selectedPathStr;
