@@ -84,7 +84,7 @@ void menu::deletePath(string path) {
   // cout << "[DEBUG] newcfgContetn: " << newcfgContent << "\n";
 }
 
-void menu::update(){
+bool menu::update(){
   char *homeDir = getenv("HOME");
   string path = string(homeDir) + "/.config/easyMove/repo_path";
   ifstream file(path);
@@ -100,7 +100,7 @@ void menu::update(){
 
   if (repo.empty() || !fs::exists(fs::path(repo) / ".git")) {
     cerr << "easyMove repo not found at: " << repo << "\n";
-    return;
+    return 1;
   }
 
   string cmd = "git -C " + shellQuote(repo) + " pull --ff-only && " + shellQuote(repo + "/install.sh");
@@ -108,7 +108,7 @@ void menu::update(){
   int code = WEXITSTATUS(std::system(cmd.c_str()));
   if (code != 0) {
     cerr << "Update failed.\n";
-    return;
+    return 1;
   }
 
 }

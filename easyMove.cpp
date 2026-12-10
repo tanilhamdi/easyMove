@@ -14,7 +14,7 @@ Usage:
   easyMove --add, -a <path>     Save a folder
   easyMove --delete, -d <path>  Remove a saved folder (path exactly as shown by --list)
   easyMove --list, -l           Show all saved folders
-  easyMove --update, -u         updates easyMove from last githup push
+  easyMove --update, -u         Update easyMove to the latest version
   easyMove --version, -v        Show current version
   easyMove --help, -h           Show this help
 
@@ -41,13 +41,12 @@ int main(int argc, char *argv[]) {
   menu mainMenu("-");
 
   if (arg == "--version" || arg == "-v") {
-    cout << "Version: 1.2" << "\n";
+    cout << "Version: 1.3.0" << "\n";
     return 0;
   }
 
   if (arg == "--update" || arg == "-u") {
-    mainMenu.update();
-    return 0;
+    return mainMenu.update() ? 0 : 1;
   }
 
   if (arg == "--help" || arg == "-h") {

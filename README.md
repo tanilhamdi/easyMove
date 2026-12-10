@@ -45,12 +45,19 @@ chmod +x install.sh
 2. Builds the program into `build/easyMove`
 3. Installs it to `~/.local/bin/easyMove`
 4. Creates an empty config file at `~/.config/easyMove/easyMove.cfg` (an existing config is never touched)
+5. Saves the location of your clone to `~/.config/easyMove/repo_path`, so `easyMove --update` knows where to update from
 
 If `~/.local/bin` is not in your `PATH`, the installer offers to add it to your `.zshrc` / `.bashrc` (it asks first). For fish it prints the `fish_add_path` command to run. After that, open a new terminal or run `source ~/.zshrc`, then try `easyMove --help`.
 
 To use a different install location: `PREFIX=/some/path ./install.sh` (the binary goes to `/some/path/bin`).
 
 ### Update
+
+```sh
+easyMove --update
+```
+
+This pulls the latest version into your clone and runs `install.sh` again. If you changed files in your clone, the update stops instead of overwriting your changes. Coming from a version older than 1.3.0 (no `--update` yet)? Update by hand once:
 
 ```sh
 cd easyMove
@@ -90,6 +97,7 @@ easyMove --fzf, -f            Pick a file from your saved folders with fzf
 easyMove --add, -a <path>     Save a folder
 easyMove --delete, -d <path>  Remove a saved folder (path exactly as shown by --list)
 easyMove --list, -l           Show all saved folders
+easyMove --update, -u         Update easyMove to the latest version
 easyMove --version, -v        Show the version
 easyMove --help, -h           Show this help
 ```
@@ -177,7 +185,6 @@ easyMove is stable for everyday use. These are the current rough edges, and they
 - If a saved folder no longer exists, `easyMove <filename>` stops with "invalid folder!". Fix it with `easyMove --delete <path>`.
 - Names must match exactly (case-sensitive). Partial matching is only available through the fzf fallback.
 - `--add` does not convert relative paths. Use full paths (or `~/...`), not `.`.
-- If fzf is not installed, the fallback and `--fzf` print "Cancelled." instead of a clear "fzf not found" message.
 - The config location is fixed at `~/.config/easyMove/easyMove.cfg`.
 - `--delete` needs the path exactly as `--list` shows it.
 
@@ -186,7 +193,7 @@ easyMove is stable for everyday use. These are the current rough edges, and they
 - Moving between drives (copy, then remove)
 - Skip missing saved folders with a warning instead of stopping
 - Store absolute paths in `--add`
-- Clear error messages for move failures and missing fzf
+- Clear error messages for move failures
 - Tab autocomplete for file names (GNU readline)
 
 ## Contributing

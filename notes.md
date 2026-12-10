@@ -1,20 +1,20 @@
-Fixes a bug that could delete files, and makes `--latest` skip what it promised to skip.
-
-**Fixed**
-- Moving a file that is already in the current directory no longer deletes it. Before, answering `y` to the overwrite prompt removed the file. Now easyMove stops with an error instead. This applies to every way of picking a file: by name, from the numbered menu, through fzf and with `--latest`.
-- `--latest` now really skips folders, hidden files and unfinished downloads (`.part`, `.crdownload`), as the README and `--help` describe.
-- `--latest` no longer opens fzf when there is nothing to move. It prints "No file to move." and exits.
+Adds a built-in updater and makes the fzf fallback safe with any filename.
 
 **New**
-- `easyMove --version` (`-v`) shows the version.
-- README: new "When the file is already in the current directory" section.
+- `easyMove --update` (`-u`) updates easyMove in one step: it pulls the latest version from GitHub and reinstalls it. Your config and saved folders are not touched. If you have local changes in your clone, the update stops instead of overwriting them.
+- If fzf is not installed, easyMove now says so instead of printing "Cancelled."
+
+**Fixed**
+- The search text passed to fzf is now quoted safely. Before, filenames containing characters like `"`, `$` or backticks could break the fzf fallback, and the text could even be run as a shell command. Paths with spaces are handled correctly too.
 
 **Update**
+
+This time, update manually once (older versions don't have `--update` yet):
 
     cd easyMove
     git pull
     ./install.sh
 
-Your config and saved folders are not touched.
+From now on, `easyMove --update` is enough.
 
 See the README for known limitations.
