@@ -92,7 +92,7 @@ bool menu::update(){
   if (!file.is_open()) {
     cerr << "[ERROR] update file couldn't be opened! Path: " << path
          << "\n";
-    return 1;
+    return 0;
   }
 
   string repo;
@@ -100,7 +100,7 @@ bool menu::update(){
 
   if (repo.empty() || !fs::exists(fs::path(repo) / ".git")) {
     cerr << "easyMove repo not found at: " << repo << "\n";
-    return 1;
+    return 0;
   }
 
   string cmd = "git -C " + shellQuote(repo) + " pull --ff-only && " + shellQuote(repo + "/install.sh");
@@ -108,7 +108,7 @@ bool menu::update(){
   int code = WEXITSTATUS(std::system(cmd.c_str()));
   if (code != 0) {
     cerr << "Update failed.\n";
-    return 1;
+    return 0;
   }
 
 }
