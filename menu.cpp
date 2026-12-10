@@ -110,7 +110,7 @@ bool menu::update(){
     cerr << "Update failed.\n";
     return 0;
   }
-
+  return 1;
 }
 
 void menu::addPath(string path) {
