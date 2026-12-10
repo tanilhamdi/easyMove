@@ -92,7 +92,7 @@ bool menu::update(){
   if (!file.is_open()) {
     cerr << "[ERROR] update file couldn't be opened! Path: " << path
          << "\n";
-    return;
+    return 1;
   }
 
   string repo;
