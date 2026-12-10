@@ -14,8 +14,9 @@ Usage:
   easyMove --add, -a <path>     Save a folder
   easyMove --delete, -d <path>  Remove a saved folder (path exactly as shown by --list)
   easyMove --list, -l           Show all saved folders
-  easyMove --help, -h           Show this help
+  easyMove --update, -u         updates easyMove from last githup push
   easyMove --version, -v        Show current version
+  easyMove --help, -h           Show this help
 
 If the same filename exists in several saved folders, you will get a numbered
 list and can pick which one to move. If the name is not found, fzf opens with
@@ -41,6 +42,11 @@ int main(int argc, char *argv[]) {
 
   if (arg == "--version" || arg == "-v") {
     cout << "Version: 1.2" << "\n";
+    return 0;
+  }
+
+  if (arg == "--update" || arg == "-u") {
+    mainMenu.update();
     return 0;
   }
 

@@ -40,6 +40,8 @@ install -m 755 build/easyMove "$BIN_DIR/easyMove"
 
 # Create the config, but never touch an existing one
 mkdir -p "$CFG_DIR"
+pwd > "$CFG_DIR/repo_path"
+
 if [ ! -e "$CFG_FILE" ]; then
   touch "$CFG_FILE"
   echo "Created config: $CFG_FILE"

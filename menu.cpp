@@ -21,6 +21,15 @@ menu::menu(string option) {
   }
 }
 
+static std::string shellQuote(const std::string& s) {
+    std::string out = "'";
+    for (char c : s) {
+        if (c == '\'') out += "'\\''";
+        else out += c;
+    }
+    return out + "'";
+}
+
 vector<string> menu::readcfg() {
   vector<string> lines;
   ifstream file(this->cfgPath);
@@ -75,6 +84,35 @@ void menu::deletePath(string path) {
   // cout << "[DEBUG] newcfgContetn: " << newcfgContent << "\n";
 }
 
+void menu::update(){
+  char *homeDir = getenv("HOME");
+  string path = string(homeDir) + "/.config/easyMove/repo_path";
+  ifstream file(path);
+
+  if (!file.is_open()) {
+    cerr << "[ERROR] update file couldn't be opened! Path: " << path
+         << "\n";
+    return;
+  }
+
+  string repo;
+  getline(file, repo);
+
+  if (repo.empty() || !fs::exists(fs::path(repo) / ".git")) {
+    cerr << "easyMove repo not found at: " << repo << "\n";
+    return;
+  }
+
+  string cmd = "git -C " + shellQuote(repo) + " pull --ff-only && " + shellQuote(repo + "/install.sh");
+
+  int code = WEXITSTATUS(std::system(cmd.c_str()));
+  if (code != 0) {
+    cerr << "Update failed.\n";
+    return;
+  }
+
+}
+
 void menu::addPath(string path) {
 
   ofstream cfgFile(this->cfgPath, ios::app);
@@ -113,14 +151,6 @@ vector<fs::path> menu::listDirectory() {
   return files;
 }
 
-static std::string shellQuote(const std::string& s) {
-    std::string out = "'";
-    for (char c : s) {
-        if (c == '\'') out += "'\\''";
-        else out += c;
-    }
-    return out + "'";
-}
 
 void menu::fzf(string input) {
   vector<fs::path> ls = listDirectory();
